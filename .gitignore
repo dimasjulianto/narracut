@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Environment variables & credentials
+.env
+.env.*
+*.json.backup
+google-credentials*.json
+*_credentials.json
+
+# User runtime config, caches & rendered outputs
+presets.json
+temp/
+output/
+*.log
+
+# User project media in assets/ (keep built-in overlays)
+assets/*
+!assets/overlays/
+assets/overlays/*
+!assets/overlays/dust_particles.mp4
+!assets/overlays/war_embers.mp4
+
+# OS / IDE / AI tools
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/
