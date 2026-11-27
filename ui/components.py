@@ -1,9 +1,11 @@
 """NarraCut Studio — Apple Global Nav, Frosted Sub-Nav, Live Progress & Shared Controls."""
 import os
 import re
+import sys
 import html
 import json
 import time
+import subprocess
 from typing import Dict, Any, Optional, List
 
 import streamlit as st
@@ -14,9 +16,15 @@ from ui.state import STUDIO_STEPS, format_gpu_short
 
 
 def open_folder_safe(path: str, toast_msg: str = "Folder dibuka di Explorer.") -> None:
+    """Open a directory in the OS file manager (Windows, macOS, Linux) with safe fallback."""
     abs_path = os.path.abspath(path)
     try:
-        os.startfile(abs_path)
+        if os.name == "nt":
+            os.startfile(abs_path)
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", abs_path])
+        else:
+            subprocess.Popen(["xdg-open", abs_path])
         st.toast(toast_msg)
     except Exception:
         st.info(f"Lokasi: `{abs_path}`")

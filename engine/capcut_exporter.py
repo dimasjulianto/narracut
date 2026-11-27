@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import time
 import uuid
 from typing import Any, Dict, List, Optional, Tuple
@@ -79,6 +80,9 @@ def _capcut_path(path: str) -> str:
 # ---------------------------------------------------------------------------
 
 def get_default_capcut_draft_root() -> str:
+    """Return the platform-specific default CapCut Desktop local draft directory."""
+    if sys.platform == "darwin":
+        return os.path.expanduser("~/Movies/CapCut/User Data/Projects/com.lveditor.draft")
     return os.path.expandvars(r"%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft")
 
 
@@ -101,6 +105,8 @@ def save_capcut_config(cfg: Dict[str, Any]) -> None:
 
 
 def find_capcut_exe() -> Optional[str]:
+    if os.name != "nt":
+        return None
     base = os.path.expandvars(r"%LOCALAPPDATA%\CapCut\Apps")
     direct = os.path.join(base, "CapCut.exe")
     if os.path.isfile(direct):

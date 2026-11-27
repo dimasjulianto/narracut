@@ -294,5 +294,18 @@ class TestLiveProgressTrackerV2(unittest.TestCase):
             self.assertIn("FFmpeg exit 1", rendered_html[-1])
 
 
+class TestCrossPlatformHelpers(unittest.TestCase):
+    def test_capcut_default_draft_root_platform_paths(self):
+        from engine.capcut_exporter import get_default_capcut_draft_root
+
+        with patch("engine.capcut_exporter.sys.platform", "darwin"):
+            mac_path = get_default_capcut_draft_root()
+            self.assertTrue(mac_path.endswith("Movies/CapCut/User Data/Projects/com.lveditor.draft"))
+
+        with patch("engine.capcut_exporter.sys.platform", "win32"):
+            win_path = get_default_capcut_draft_root()
+            self.assertTrue(win_path.endswith(r"CapCut\User Data\Projects\com.lveditor.draft"))
+
+
 if __name__ == "__main__":
     unittest.main()
