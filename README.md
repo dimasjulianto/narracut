@@ -60,16 +60,33 @@ flowchart LR
 
 | Requirement | Notes |
 | --- | --- |
-| **OS** | Windows 10 / 11 recommended (`start.bat` and native CapCut Desktop draft export target Windows; core Python/Streamlit engine is cross-platform) |
+| **OS** | Windows 10 / 11 (full feature set), Linux, or macOS (core pipeline) |
 | **Python** | 3.12 or newer |
 | **FFmpeg & FFprobe** | Installed and available on system `PATH` |
-| **NVIDIA GPU (Optional)** | Recommended for CUDA transcription and `h264_nvenc` parallel rendering; falls back to CPU automatically |
+| **NVIDIA GPU (Optional)** | Recommended for CUDA transcription and `h264_nvenc` rendering; automatically falls back to CPU on macOS or non-NVIDIA systems |
+
+### Platform Compatibility Notes
+
+| Feature | Windows | Linux | macOS |
+| --- | --- | --- | --- |
+| Whisper transcription (`faster-whisper` / CPU / CUDA) | Supported | Supported | Supported (CPU) |
+| Smart Alignment v2, FFmpeg render, SRT/ASS, Offline NLP | Supported | Supported | Supported |
+| `start.bat` one-click launcher | Supported | Use terminal | Use terminal |
+| Native CapCut Desktop draft auto-detection (`%LOCALAPPDATA%`) | Supported | Not available | Manual path only |
 
 ---
 
 ## Installation and Usage
 
-### 1. Clone and Install Dependencies
+### 1. Install FFmpeg (if not already on PATH)
+
+- **Windows:** Install FFmpeg (for example via `winget install Gyan.FFmpeg`) and restart your terminal.
+- **macOS:** `brew install ffmpeg`
+- **Ubuntu / Debian:** `sudo apt update && sudo apt install -y ffmpeg`
+
+### 2. Clone and Install Dependencies
+
+**Windows (PowerShell):**
 
 ```powershell
 git clone https://github.com/dimasjulianto/narracut.git
@@ -79,17 +96,27 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Launch the Application
+**Linux / macOS (Bash / Zsh):**
 
-Double-click `start.bat` (auto-detects `.venv` or system Python) or start via terminal:
+```bash
+git clone https://github.com/dimasjulianto/narracut.git
+cd narracut
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-```powershell
+### 3. Launch the Application
+
+On Windows, double-click `start.bat` (auto-detects `.venv` or system Python), or launch from any OS terminal:
+
+```bash
 streamlit run app.py
 ```
 
 Open `http://localhost:8501` in your browser.
 
-### 3. Optional Environment Variables
+### 4. Optional Environment Variables
 
 If you use an external Whisper GPU script or custom local CUDA/FFmpeg directories, set any of the following variables (otherwise NarraCut uses built-in `faster-whisper` and binaries on `PATH`):
 

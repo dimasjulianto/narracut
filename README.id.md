@@ -60,16 +60,33 @@ flowchart LR
 
 | Kebutuhan | Keterangan |
 | --- | --- |
-| **Sistem Operasi** | Windows 10 / 11 direkomendasikan (`start.bat` dan exporter draft CapCut Desktop ditujukan untuk Windows; engine inti Python/Streamlit lintas platform) |
+| **Sistem Operasi** | Windows 10 / 11 (fitur penuh), Linux, atau macOS (pipeline inti) |
 | **Python** | 3.12 atau lebih baru |
 | **FFmpeg & FFprobe** | Terinstal dan tersedia di `PATH` sistem |
-| **GPU NVIDIA (Opsional)** | Direkomendasikan untuk transkripsi CUDA dan render paralel `h264_nvenc`; otomatis fallback ke CPU jika tidak tersedia |
+| **GPU NVIDIA (Opsional)** | Direkomendasikan untuk transkripsi CUDA dan render `h264_nvenc`; otomatis fallback ke CPU di macOS atau sistem tanpa GPU NVIDIA |
+
+### Catatan Kompatibilitas Platform
+
+| Fitur | Windows | Linux | macOS |
+| --- | --- | --- | --- |
+| Transkripsi Whisper (`faster-whisper` / CPU / CUDA) | Didukung | Didukung | Didukung (CPU) |
+| Smart Alignment v2, render FFmpeg, SRT/ASS, NLP Offline | Didukung | Didukung | Didukung |
+| Launcher sekali klik `start.bat` | Didukung | Pakai terminal | Pakai terminal |
+| Deteksi otomatis draft CapCut Desktop (`%LOCALAPPDATA%`) | Didukung | Tidak tersedia | Path manual saja |
 
 ---
 
 ## Instalasi dan Menjalankan
 
-### 1. Clone dan Instal Dependensi
+### 1. Instal FFmpeg (jika belum ada di PATH)
+
+- **Windows:** Instal FFmpeg (misalnya via `winget install Gyan.FFmpeg`) lalu buka ulang terminal.
+- **macOS:** `brew install ffmpeg`
+- **Ubuntu / Debian:** `sudo apt update && sudo apt install -y ffmpeg`
+
+### 2. Clone dan Instal Dependensi
+
+**Windows (PowerShell):**
 
 ```powershell
 git clone https://github.com/dimasjulianto/narracut.git
@@ -79,17 +96,27 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Jalankan Aplikasi
+**Linux / macOS (Bash / Zsh):**
 
-Klik dua kali `start.bat` (otomatis mendeteksi `.venv` atau Python sistem) atau jalankan lewat terminal:
+```bash
+git clone https://github.com/dimasjulianto/narracut.git
+cd narracut
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-```powershell
+### 3. Jalankan Aplikasi
+
+Di Windows, klik dua kali `start.bat` (otomatis mendeteksi `.venv` atau Python sistem), atau jalankan dari terminal di semua OS:
+
+```bash
 streamlit run app.py
 ```
 
 Buka `http://localhost:8501` di browser.
 
-### 3. Variabel Lingkungan Opsional
+### 4. Variabel Lingkungan Opsional
 
 Jika Anda memakai skrip Whisper GPU eksternal atau direktori runtime CUDA/FFmpeg kustom, atur variabel berikut (jika tidak diatur, NarraCut otomatis memakai `faster-whisper` bawaan dan binary di `PATH`):
 

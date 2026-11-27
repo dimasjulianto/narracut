@@ -1,0 +1,2 @@
+# Exclude Windows launcher script from GitHub Linguist language statistics
+*.bat linguist-detectable=false
